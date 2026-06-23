@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Relevamiento de hardware · Informática</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #f5f7fb;
+      color: #1e293b;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* NAV principal */
+    nav {
+      background: #0f172a;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    nav .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #facc15;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #facc15;
+      border-bottom-color: #facc15;
+    }
+
+    /* MAIN */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    section {
+      background: white;
+      border-radius: 1.2rem;
+      padding: 2rem 2.2rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+
+    section:hover {
+      transform: translateY(-3px);
+    }
+
+    article {
+      margin-top: 1.5rem;
+      background: #f8fafc;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border-left: 5px solid #2563eb;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      color: #0f172a;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2 i {
+      font-style: normal;
+      font-size: 1.8rem;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      color: #1e3a8a;
+      margin-bottom: 0.8rem;
+    }
+
+    p, li {
+      font-size: 1.05rem;
+      color: #334155;
+    }
+
+    ul, ol {
+      margin: 1rem 0 1rem 1.8rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    .grid-componentes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.2rem;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    .componente-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      border: 1px solid #e2e8f0;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .componente-card:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .componente-card span {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pasos-lista {
+      counter-reset: paso;
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .pasos-lista li {
+      counter-increment: paso;
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      background: #f1f5f9;
+      padding: 1rem 1.3rem;
+      border-radius: 0.9rem;
+    }
+
+    .pasos-lista li::before {
+      content: counter(paso);
+      background: #2563eb;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      width: 2rem;
+      height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .boton-formulario {
+      display: inline-block;
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 0.9rem 2rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      margin: 1.8rem 0 0.5rem;
+      transition: 0.25s;
+      box-shadow: 0 5px 15px rgba(250,204,21,0.4);
+      border: none;
+      cursor: pointer;
+      font-size: 1.05rem;
+      align-self: flex-start;
+    }
+
+    .boton-formulario:hover {
+      background: #eab308;
+      box-shadow: 0 8px 20px rgba(234,179,8,0.5);
+      transform: scale(1.02);
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 1.8rem;
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      border-top: 3px solid #facc15;
+    }
+
+    footer p {
+      color: #cbd5e1;
+      margin: 0.2rem;
+    }
+
+    hr {
+      margin: 2rem 0 1rem;
+      border: 0.5px solid #e2e8f0;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      nav ul {
+        gap: 1rem;
+        justify-content: center;
+      }
+      section {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVEGACIÓN SEMÁNTICA -->
+  <nav>
+    <div class="logo">🖥️ HW Relevamiento</div>
+    <ul>
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#que-es">¿Qué es?</a></li>
+      <li><a href="#componentes">Componentes</a></li>
+      <li><a href="#pasos">Pasos</a></li>
+      <li><a href="formulario-relevamiento.html">📋 Formulario</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- SECTION 1: Definición, objetivo e importancia -->
+    <section id="que-es">
+      <h2><span>🔍</span> ¿Qué es un relevamiento de hardware?</h2>
+      <p>
+        Un <strong>relevamiento de hardware</strong> (o inventario técnico) es el proceso sistemático de identificar, registrar y documentar 
+        todos los componentes físicos de los equipos informáticos de una organización. Consiste en recopilar datos precisos sobre cada dispositivo, 
+        desde estaciones de trabajo hasta periféricos, servidores y dispositivos de red.
+      </p>
+      <article>
+        <h3>🎯 Objetivo principal</h3>
+        <p>
+          El objetivo fundamental es obtener una <strong>visión completa y actualizada del parque tecnológico</strong>. 
+          Esto permite conocer el estado real de los recursos, planificar renovaciones, detectar equipos obsoletos, 
+          gestionar licencias de software asociado y garantizar la continuidad operativa.
+        </p>
+      </article>
+      <article>
+        <h3>⚡ Importancia en el ámbito informático</h3>
+        <p>
+          Un relevamiento preciso es la base para la toma de decisiones estratégicas en TI. Ayuda a optimizar presupuestos, 
+          prever fallos mediante el seguimiento de la vida útil, mantener la seguridad (identificando hardware no autorizado) 
+          y cumplir con normativas de auditoría. Sin un relevamiento confiable, la gestión de activos se vuelve reactiva y costosa.
+        </p>
+      </article>
+    </section>
+
+    <!-- SECTION 2: Componentes a relevar -->
+    <section id="componentes">
+      <h2><span>🧩</span> Componentes a relevar</h2>
+      <p>Durante un relevamiento exhaustivo se registran múltiples elementos. Estos son los grupos principales:</p>
+      
+      <div class="grid-componentes">
+        <div class="componente-card"><span>🧠</span> CPU / Procesador</div>
+        <div class="componente-card"><span>💾</span> Memoria RAM</div>
+        <div class="componente-card"><span>💿</span> Almacenamiento (HDD/SSD)</div>
+        <div class="componente-card"><span>🖥️</span> Monitor / Pantalla</div>
+        <div class="componente-card"><span>⌨️</span> Teclado y ratón</div>
+        <div class="componente-card"><span>🎧</span> Periféricos (auriculares, webcam)</div>
+        <div class="componente-card"><span>🔌</span> Fuente de alimentación</div>
+        <div class="componente-card"><span>🖨️</span> Impresoras / Escáneres</div>
+        <div class="componente-card"><span>🌐</span> Tarjetas de red (NIC)</div>
+        <div class="componente-card"><span>📡</span> Dispositivos de red (switch, router)</div>
+        <div class="componente-card"><span>🔒</span> Lectores biométricos / tokens</div>
+        <div class="componente-card"><span>🔋</span> UPS / Baterías</div>
+      </div>
+      
+      <article>
+        <h3>📌 Datos específicos por componente</h3>
+        <p>No basta con listar el dispositivo; se requiere detallar: marca, modelo, número de serie, capacidad (GB, MHz), 
+           versión de firmware, estado físico y ubicación exacta. También se incluyen datos de conectividad como dirección MAC o IP asignada.</p>
+      </article>
+    </section>
+
+    <!-- SECTION 3: Pasos para realizar un relevamiento -->
+    <section id="pasos">
+      <h2><span>📋</span> Pasos para realizar un relevamiento</h2>
+      <p>Una metodología ordenada garantiza que no se omita ningún activo importante.</p>
+      
+      <ol class="pasos-lista">
+        <li><strong>Planificación y alcance:</strong> Definir áreas, responsables, herramientas de recolección (planillas o software) y cronograma.</li>
+        <li><strong>Preparación de instrumentos:</strong> Crear formularios (digitales o en papel) con campos obligatorios: etiqueta de activo, tipo, marca, modelo, serie, estado.</li>
+        <li><strong>Recorrido físico (onsite):</strong> Visitar cada puesto, oficina o rack. Identificar visualmente cada equipo y acceder al sistema operativo para extraer especificaciones.</li>
+        <li><strong>Registro detallado:</strong> Completar todos los campos por dispositivo. Tomar fotos si es necesario y anotar observaciones (golpes, ruidos, lentitud).</li>
+        <li><strong>Verificación de conectividad:</strong> Relevar cables de red, puntos de alimentación y periféricos conectados.</li>
+        <li><strong>Consolidación y análisis:</strong> Pasar los datos a una base centralizada. Detectar equipos sin mantenimiento, fuera de garantía o con bajo rendimiento.</li>
+        <li><strong>Informe final:</strong> Generar reporte con hallazgos, recomendaciones y listado maestro de activos.</li>
+      </ol>
+      
+      <!-- Enlace al formulario de ejemplo (otra página) -->
+      <a href="formulario-relevamiento.html" class="boton-formulario" target="_blank">
+        📝 Ir al formulario de ejemplo →
+      </a>
+      <p style="margin-top:0.8rem; font-size:0.95rem; color:#475569;">
+        * El formulario incluye todos los campos típicos de un relevamiento real.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 · Relevamiento de Hardware · Informática aplicada</p>
+    <p style="font-size:0.85rem;">Contenido educativo – Etiquetas semánticas &lt;main&gt; &lt;section&gt; &lt;article&gt; &lt;nav&gt; &lt;footer&gt;</p>
+  </footer>
+</body>
+</html>

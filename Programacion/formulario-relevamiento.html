@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Relevamiento de Hardware</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .nav-superior {
+            max-width: 1000px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0f172a;
+            padding: 12px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .nav-superior .titulo-nav {
+            color: #facc15;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-volver {
+            text-decoration: none;
+            background: #facc15;
+            color: #0f172a;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-volver:hover {
+            background: #eab308;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(234,179,8,0.4);
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a237e;
+            border-bottom: 4px solid #3f51b5;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        /* Secciones */
+        .seccion {
+            background: #f8f9fa;
+            padding: 20px 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 6px solid #3f51b5;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .seccion:hover {
+            transform: translateX(3px);
+        }
+
+        .seccion h2 {
+            margin-top: 0;
+            color: #1a237e;
+            font-size: 1.2em;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Campos */
+        .campo {
+            margin-bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .campo label {
+            font-weight: 600;
+            min-width: 220px;
+            color: #1a237e;
+            padding-right: 10px;
+        }
+
+        .campo input,
+        .campo select,
+        .campo textarea {
+            flex: 1;
+            min-width: 250px;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border 0.3s, box-shadow 0.3s;
+            background: white;
+            font-family: inherit;
+        }
+
+        .campo input:focus,
+        .campo select:focus,
+        .campo textarea:focus {
+            border-color: #3f51b5;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(63,81,181,0.15);
+        }
+
+        .campo textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .campo input[type="radio"],
+        .campo input[type="checkbox"] {
+            flex: 0 0 auto;
+            width: auto;
+            min-width: auto;
+            margin-right: 8px;
+            padding: 0;
+            accent-color: #3f51b5;
+            cursor: pointer;
+        }
+
+        .campo .opciones-inline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 25px;
+            align-items: center;
+            flex: 1;
+        }
+
+        .campo .opciones-inline label {
+            font-weight: normal;
+            min-width: auto;
+            padding-right: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: color 0.2s;
+        }
+
+        .campo .opciones-inline label:hover {
+            color: #1a237e;
+            font-weight: 500;
+        }
+
+        .campo .ayuda {
+            font-size: 12px;
+            color: #64748b;
+            margin-left: 10px;
+            font-style: italic;
+            white-space: nowrap;
+        }
+
+        .campo .requerido {
+            color: #dc2626;
+            font-weight: 700;
+            margin-left: 4px;
+        }
+
+        .botones {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .botones button {
+            padding: 14px 35px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-guardar {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .btn-guardar:hover {
+            background: #1b5e20;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(46,125,50,0.4);
+        }
+
+        .btn-borrar {
+            background: #c62828;
+            color: white;
+        }
+
+        .btn-borrar:hover {
+            background: #b71c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(198,40,40,0.4);
+        }
+
+        .btn-imprimir {
+            background: #1565c0;
+            color: white;
+        }
+
+        .btn-imprimir:hover {
+            background: #0d47a1;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(21,101,192,0.4);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .nav-superior {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+                padding: 15px;
+            }
+
+            .campo {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .campo label {
+                min-width: auto;
+                margin-bottom: 4px;
+            }
+
+            .campo input,
+            .campo select,
+            .campo textarea {
+                min-width: auto;
+                width: 100%;
+            }
+
+            .campo .opciones-inline {
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-start;
+            }
+
+            .botones {
+                flex-direction: column;
+            }
+
+            .botones button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .nav-superior {
+                display: none;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+
+            .botones {
+                display: none;
+            }
+
+            .seccion {
+                break-inside: avoid;
+                border-left-color: #333;
+            }
+
+            .campo input,
+            .campo select,
+            .campo textarea {
+                border: 1px solid #999;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-superior">
+        <span class="titulo-nav">🖥️ Sistema de Relevamiento de Hardware</span>
+        <a href="index.html" class="btn-volver" title="Volver a la página principal">
+            ⬅ Volver al inicio
+        </a>
+    </div>
+
+    <div class="container">
+        <h1>📋 RELEVAMIENTO INTEGRAL DE HARDWARE</h1>
+
+        <!-- 
+            FORMULARIO PRINCIPAL
+            action: URL donde se enviarán los datos (usa "#" para pruebas)
+            method: POST (más seguro que GET para enviar datos sensibles)
+        -->
+        <form action="#" method="POST">
+
+            <div class="seccion">
+                <h2>🖥️ 1. Datos del Equipo</h2>
+
+                <!-- Campo de texto con placeholder y longitud máxima -->
+                <div class="campo">
+                    <label for="inventario">Número de inventario:</label>
+                    <input type="text" id="inventario" name="inventario" 
+                           placeholder="Ej: INV-2026-001" maxlength="20">
+                    <span class="ayuda">(máx. 20 caracteres)</span>
+                </div>
+
+                <!-- Menú desplegable (select) con opciones -->
+                <div class="campo">
+                    <label for="tipo_equipo">Tipo de equipo:</label>
+                    <select id="tipo_equipo" name="tipo_equipo">
+                        <option value="">-- Seleccione --</option>
+                        <option value="pc_escritorio">PC de escritorio</option>
+                        <option value="notebook">Notebook / Netbook</option>
+                        <option value="servidor">Servidor</option>
+                        <option value="tablet">Tablet</option>
+                        <option value="smartphone">Smartphone</option>
+                        <option value="monitor">Monitor / Pantalla</option>
+                        <option value="impresora">Impresora / Multifunción</option>
+                        <option value="switch">Switch / Router</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+
+                <!-- Campos obligatorios (required) -->
+                <div class="campo">
+                    <label for="marca">Marca:<span class="requerido">*</span></label>
+                    <input type="text" id="marca" name="marca" 
+                           placeholder="Ej: HP, Dell, Lenovo, Samsung" required>
+                    <span class="ayuda">obligatorio</span>
+                </div>
+
+                <div class="campo">
+                    <label for="modelo">Modelo:<span class="requerido">*</span></label>
+                    <input type="text" id="modelo" name="modelo" 
+                           placeholder="Ej: Pavilion 15, Optiplex 3080" required>
+                    <span class="ayuda">obligatorio</span>
+                </div>
+
+                <div class="campo">
+                    <label for="serie">Número de serie (SN):</label>
+                    <input type="text" id="serie" name="serie" 
+                           placeholder="Ej: 5CD12345XZ">
+                </div>
+
+                <div class="campo">
+                    <label for="activo_fijo">Número de activo fijo:</label>
+                    <input type="text" id="activo_fijo" name="activo_fijo" 
+                           placeholder="Ej: AF-12345">
+                </div>
+
+                <div class="campo">
+                    <label for="proveedor">Proveedor:</label>
+                    <select id="proveedor" name="proveedor">
+                        <option value="">-- Seleccione --</option>
+                        <option value="dell">Dell</option>
+                        <option value="hp">HP</option>
+                        <option value="lenovo">Lenovo</option>
+                        <option value="samsung">Samsung</option>
+                        <option value="apple">Apple</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="seccion">
+                <h2>⚙️ 2. Especificaciones Técnicas</h2>
+
+                <div class="campo">
+                    <label for="procesador">Procesador (CPU):</label>
+                    <input type="text" id="procesador" name="procesador" 
+                           placeholder="Ej: Intel Core i7-12700, AMD Ryzen 5 5600X">
+                </div>
+
+                <div class="campo">
+                    <label for="velocidad_cpu">Velocidad del procesador (GHz):</label>
+                    <input type="text" id="velocidad_cpu" name="velocidad_cpu" 
+                           placeholder="Ej: 3.4 GHz, 4.2 GHz">
+                </div>
+
+                <div class="campo">
+                    <label for="ram_gb">Memoria RAM (GB):</label>
+                    <input type="number" id="ram_gb" name="ram_gb" 
+                           placeholder="Ej: 8, 16, 32, 64" min="1" max="1024" step="1">
+                    <span class="ayuda">(1 a 1024 GB)</span>
+                </div>
+
+                <div class="campo">
+                    <label for="tipo_ram">Tipo de RAM:</label>
+                    <select id="tipo_ram" name="tipo_ram">
+                        <option value="">-- Seleccione --</option>
+                        <option value="ddr3">DDR3</option>
+                        <option value="ddr4">DDR4</option>
+                        <option value="ddr5">DDR5</option>
+                        <option value="lpddr4">LPDDR4</option>
+                        <option value="lpddr5">LPDDR5</option>
+                        <option value="no_aplica">No aplica</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="disco">Disco duro / SSD:</label>
+                    <input type="text" id="disco" name="disco" 
+                           placeholder="Ej: SSD NVMe 512GB, HDD 2TB">
+                </div>
+
+                <div class="campo">
+                    <label for="capacidad_almacenamiento">Capacidad total (GB):</label>
+                    <input type="number" id="capacidad_almacenamiento" name="capacidad_almacenamiento" 
+                           placeholder="Ej: 256, 512, 1000, 2000" min="1" max="10000">
+                </div>
+
+                <div class="campo">
+                    <label for="gpu">Tarjeta gráfica (GPU):</label>
+                    <input type="text" id="gpu" name="gpu" 
+                           placeholder="Ej: NVIDIA RTX 3060, Intel UHD Graphics">
+                </div>
+
+                <div class="campo">
+                    <label for="puertos">Puertos y conexiones:</label>
+                    <input type="text" id="puertos" name="puertos" 
+                           placeholder="Ej: USB-C, HDMI, Ethernet, WiFi 6">
+                </div>
+
+                <div class="campo">
+                    <label for="idioma_teclado">Idioma del teclado:</label>
+                    <input type="text" id="idioma_teclado" name="idioma_teclado" 
+                           value="Español - Latinoamérica">
+                </div>
+            </div>
+
+            <div class="seccion">
+                <h2>💾 3. Software y Sistema Operativo</h2>
+
+                <div class="campo">
+                    <label for="so">Sistema Operativo:</label>
+                    <input type="text" id="so" name="so" 
+                           placeholder="Ej: Windows 11 Pro, Ubuntu 22.04, macOS Sonoma">
+                </div>
+
+                <div class="campo">
+                    <label for="so_version">Versión exacta del SO:</label>
+                    <input type="text" id="so_version" name="so_version" 
+                           placeholder="Ej: 22H2, 13.4, 22.04 LTS">
+                </div>
+
+                <div class="campo">
+                    <label for="arquitectura">Arquitectura:</label>
+                    <select id="arquitectura" name="arquitectura">
+                        <option value="">-- Seleccione --</option>
+                        <option value="64bits">64 bits</option>
+                        <option value="32bits">32 bits</option>
+                        <option value="arm">ARM</option>
+                        <option value="no_aplica">No aplica</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="licencia">Licencia / Clave de producto:</label>
+                    <input type="text" id="licencia" name="licencia" 
+                           placeholder="Ej: Windows OEM, Licencia volume">
+                </div>
+
+                <div class="campo">
+                    <label for="software_instalado">Software instalado (principales):</label>
+                    <textarea id="software_instalado" name="software_instalado" rows="2" 
+                              placeholder="Ej: Office 2021, AutoCAD, Adobe Suite"></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="antivirus">Antivirus / Seguridad:</label>
+                    <input type="text" id="antivirus" name="antivirus" 
+                           placeholder="Ej: Windows Defender, Bitdefender, Kaspersky">
+                </div>
+            </div>
+
+            <div class="seccion">
+                <h2>🌐 4. Datos de Red</h2>
+
+                <div class="campo">
+                    <label for="mac">Dirección MAC:</label>
+                    <input type="text" id="mac" name="mac" 
+                           placeholder="Ej: 00:1A:2B:3C:4D:5E" maxlength="17">
+                    <span class="ayuda">(formato: XX:XX:XX:XX:XX:XX)</span>
+                </div>
+
+                <div class="campo">
+                    <label for="ip_fija">Dirección IP (fija):</label>
+                    <input type="text" id="ip_fija" name="ip_fija" 
+                           placeholder="Ej: 192.168.1.100">
+                </div>
+
+                <div class="campo">
+                    <label for="tipo_conexion">Tipo de conexión:</label>
+                    <select id="tipo_conexion" name="tipo_conexion">
+                        <option value="">-- Seleccione --</option>
+                        <option value="ethernet">Ethernet (cable)</option>
+                        <option value="wifi">WiFi</option>
+                        <option value="ambas">Ambas</option>
+                        <option value="sin_conexion">Sin conexión</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="nombre_red">Nombre del equipo en red:</label>
+                    <input type="text" id="nombre_red" name="nombre_red" 
+                           placeholder="Ej: PC-SALA1, SERVIDOR-DB">
+                </div>
+
+                <div class="campo">
+                    <label for="dominio">Grupo de trabajo / Dominio:</label>
+                    <input type="text" id="dominio" name="dominio" 
+                           placeholder="Ej: WORKGROUP, EMPRESA.LOCAL">
+                </div>
+            </div>
+
+            <div class="seccion">
+                <h2>🖨️ 5. Periféricos y Accesorios</h2>
+
+                <div class="campo">
+                    <label for="monitor">Monitor (marca y modelo):</label>
+                    <input type="text" id="monitor" name="monitor" 
+                           placeholder="Ej: Samsung 24'', LG 27''">
+                </div>
+
+                <div class="campo">
+                    <label>Teclado:</label>
+                    <div class="opciones-inline">
+                        <input type="radio" id="teclado_cable" name="teclado" value="Con cable (USB)">
+                        <label for="teclado_cable">Con cable (USB)</label>
+                        
+                        <input type="radio" id="teclado_inalambrico" name="teclado" value="Inalámbrico">
+                        <label for="teclado_inalambrico">Inalámbrico</label>
+                        
+                        <input type="radio" id="teclado_bluetooth" name="teclado" value="Bluetooth">
+                        <label for="teclado_bluetooth">Bluetooth</label>
+                        
+                        <input type="radio" id="teclado_no" name="teclado" value="No tiene">
+                        <label for="teclado_no">No tiene</label>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label>Mouse / Ratón:</label>
+                    <div class="opciones-inline">
+                        <input type="radio" id="mouse_cable" name="mouse" value="Con cable (USB)">
+                        <label for="mouse_cable">Con cable (USB)</label>
+                        
+                        <input type="radio" id="mouse_inalambrico" name="mouse" value="Inalámbrico" checked>
+                        <label for="mouse_inalambrico">Inalámbrico</label>
+                        
+                        <input type="radio" id="mouse_bluetooth" name="mouse" value="Bluetooth">
+                        <label for="mouse_bluetooth">Bluetooth</label>
+                        
+                        <input type="radio" id="mouse_no" name="mouse" value="No tiene">
+                        <label for="mouse_no">No tiene</label>
+                    </div>
+                    <span class="ayuda">(preseleccionado: Inalámbrico)</span>
+                </div>
+
+                <div class="campo">
+                    <label for="impresora">Impresora / Escáner:</label>
+                    <input type="text" id="impresora" name="impresora" 
+                           placeholder="Ej: HP LaserJet MFP, Epson EcoTank">
+                </div>
+
+                <div class="campo">
+                    <label for="otros_perifericos">Otros periféricos:</label>
+                    <textarea id="otros_perifericos" name="otros_perifericos" rows="2" 
+                              placeholder="Ej: Cámara web, Micrófono, Parlantes"></textarea>
+                </div>
+            </div>
+
+            <div class="seccion">
+                <h2>📍 6. Ubicación y Responsable</h2>
+
+                <div class="campo">
+                    <label for="ubicacion">Ubicación física:</label>
+                    <input type="text" id="ubicacion" name="ubicacion" 
+                           placeholder="Ej: Oficina 301, Laboratorio 2, Sala de servidores">
+                </div>
+
+                <div class="campo">
+                    <label for="edificio">Edificio / Sede:</label>
+                    <input type="text" id="edificio" name="edificio" 
+                           placeholder="Ej: Edificio Central, Anexo Norte">
+                </div>
+
+                <div class="campo">
+                    <label for="responsable">Responsable / Usuario asignado:</label>
+                    <input type="text" id="responsable" name="responsable" 
+                           placeholder="Ej: Juan Pérez, Departamento IT">
+                </div>
+
+                <div class="campo">
+                    <label for="area">Área / Departamento:</label>
+                    <input type="text" id="area" name="area" 
+                           placeholder="Ej: Sistemas, Contabilidad, Ventas">
+                </div>
+
+                <div class="campo">
+                    <label for="email_responsable">Email del responsable:</label>
+                    <input type="email" id="email_responsable" name="email_responsable" 
+                           placeholder="ejemplo@empresa.com">
+                </div>
+            </div>
+
+            <div class="seccion">
+                <h2>🔧 7. Estado y Mantenimiento</h2>
+
+                <div class="campo">
+                    <label>Estado del equipo:</label>
+                    <div class="opciones-inline">
+                        <input type="radio" id="estado_operativo" name="estado" value="Operativo">
+                        <label for="estado_operativo">✅ Operativo</label>
+                        
+                        <input type="radio" id="estado_reparacion" name="estado" value="En reparación">
+                        <label for="estado_reparacion">🔧 En reparación</label>
+                        
+                        <input type="radio" id="estado_baja" name="estado" value="Dado de baja">
+                        <label for="estado_baja">❌ Dado de baja</label>
+                        
+                        <input type="radio" id="estado_prestamo" name="estado" value="En préstamo">
+                        <label for="estado_prestamo">🔄 En préstamo</label>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="condicion_fisica">Condición física:</label>
+                    <select id="condicion_fisica" name="condicion_fisica">
+                        <option value="excelente">Excelente</option>
+                        <option value="bueno" selected>Bueno</option>
+                        <option value="regular">Regular</option>
+                        <option value="malo">Malo</option>
+                        <option value="danos">Con daños visibles</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="fecha_compra">Fecha de compra:</label>
+                    <input type="date" id="fecha_compra" name="fecha_compra">
+                </div>
+
+                <div class="campo">
+                    <label for="fecha_ultima_revision">Fecha de última revisión:</label>
+                    <input type="date" id="fecha_ultima_revision" name="fecha_ultima_revision">
+                </div>
+
+                <div class="campo">
+                    <label for="fecha_proximo_mantenimiento">Próximo mantenimiento:</label>
+                    <input type="date" id="fecha_proximo_mantenimiento" name="fecha_proximo_mantenimiento">
+                </div>
+
+                <div class="campo">
+                    <label for="garantia">Garantía vigente:</label>
+                    <select id="garantia" name="garantia">
+                        <option value="si">Sí</option>
+                        <option value="no">No</option>
+                        <option value="no_aplica">No aplica</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="fecha_garantia">Vencimiento de garantía:</label>
+                    <input type="date" id="fecha_garantia" name="fecha_garantia">
+                </div>
+
+                <!-- Checkboxes (selección múltiple) -->
+                <div class="campo">
+                    <label>Mantenimientos contratados:</label>
+                    <div class="opciones-inline">
+                        <input type="checkbox" id="mant_hardware" name="mantenimiento" value="Hardware">
+                        <label for="mant_hardware">Hardware</label>
+                        
+                        <input type="checkbox" id="mant_software" name="mantenimiento" value="Software">
+                        <label for="mant_software">Software</label>
+                        
+                        <input type="checkbox" id="mant_red" name="mantenimiento" value="Redes">
+                        <label for="mant_red">Redes</label>
+                        
+                        <input type="checkbox" id="mant_limpieza" name="mantenimiento" value="Limpieza">
+                        <label for="mant_limpieza">Limpieza</label>
+                    </div>
+                    <span class="ayuda">(puede seleccionar varios)</span>
+                </div>
+            </div>
+
+            <div class="seccion">
+                <h2>📅 8. Información del Relevamiento</h2>
+
+                <!-- Campo date con autocompletado por JavaScript -->
+                <div class="campo">
+                    <label for="fecha_relevamiento">Fecha de relevamiento:</label>
+                    <input type="date" id="fecha_relevamiento" name="fecha_relevamiento">
+                    <span class="ayuda">(se completa automáticamente)</span>
+                </div>
+
+                <div class="campo">
+                    <label for="responsable_relevamiento">Responsable del relevamiento:</label>
+                    <input type="text" id="responsable_relevamiento" name="responsable_relevamiento" 
+                           placeholder="Ej: Carlos Gómez (Técnico IT)">
+                </div>
+
+                <div class="campo">
+                    <label for="motivo_relevamiento">Motivo del relevamiento:</label>
+                    <select id="motivo_relevamiento" name="motivo_relevamiento">
+                        <option value="">-- Seleccione --</option>
+                        <option value="inventario">Inventario periódico</option>
+                        <option value="ingreso">Ingreso de nuevo equipo</option>
+                        <option value="cambio_responsable">Cambio de responsable</option>
+                        <option value="auditoria">Auditoría</option>
+                        <option value="baja">Baja de equipo</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="seccion">
+                <h2>📝 9. Observaciones y Documentación</h2>
+
+                <div class="campo">
+                    <label for="observaciones">Observaciones adicionales:</label>
+                    <textarea id="observaciones" name="observaciones" rows="4" 
+                              placeholder="Escriba aquí cualquier comentario, incidencia, configuración especial, etc."></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="documentacion">Documentación adjunta:</label>
+                    <input type="text" id="documentacion" name="documentacion" 
+                           placeholder="Ej: Factura N°123, Manual en PDF">
+                </div>
+
+                <div class="campo">
+                    <label for="accion_adicional">¿Requiere acción adicional?</label>
+                    <select id="accion_adicional" name="accion_adicional">
+                        <option value="no">No</option>
+                        <option value="actualizacion_software">Actualización de software</option>
+                        <option value="reparacion_hardware">Reparación de hardware</option>
+                        <option value="reemplazo_piezas">Reemplazo de piezas</option>
+                        <option value="capacitacion">Capacitación de usuario</option>
+                    </select>
+                </div>
+
+                <input type="hidden" name="formulario_version" value="2.0">
+                <input type="hidden" name="instituto" value="Colegio Dr. Ernesto Guevara">
+            </div>
+
+            <div class="botones">
+                <button type="submit" class="btn-guardar">💾 Guardar relevamiento</button>
+                
+                <button type="reset" class="btn-borrar">🗑️ Borrar formulario</button>
+                
+                <button type="button" class="btn-imprimir" onclick="window.print()">🖨️ Imprimir</button>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const fechaInput = document.querySelector('input[name="fecha_relevamiento"]');
+            if (fechaInput) {
+                const hoy = new Date().toISOString().split('T')[0];
+                fechaInput.value = hoy;
+            }
+        });
+    </script>
+
+</body>
+</html>

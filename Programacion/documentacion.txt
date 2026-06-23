@@ -1,0 +1,170 @@
+DOCUMENTACIÓN DE LA PÁGINA WEB: RELEVAMIENTO DE HARDWARE EN INFORMÁTICA
+
+1. INFORMACIÓN GENERAL
+
+Título del proyecto: web educativa sobre "Relevamiento de hardware en informática"
+
+Tecnologías utilizadas: HTML, CSS
+
+Archivos que componen el proyecto:
+
+index.html (página principal)
+
+formulario-relevamiento.html (formulario de ejemplo, página enlazada)
+
+Idioma: Español (es)
+
+2. DESCRIPCIÓN GENERAL
+
+La página web tiene como objetivo explicar de manera clara y estructurada qué es un relevamiento de hardware, su importancia en el ámbito informático, los componentes que deben ser relevados y los pasos metodológicos para realizar un relevamiento efectivo. Además, incluye un enlace a un formulario interactivo de ejemplo que permite simular la toma de datos durante un relevamiento real.
+
+3. ESTRUCTURA DE ARCHIVOS
+
+text
+proyecto/
+├── index.html                      (Página principal con las 3 secciones)
+└── formulario-relevamiento.html    (Formulario de relevamiento enlazado)
+4. ETIQUETAS SEMÁNTICAS UTILIZADAS (REQUISITO OBLIGATORIO)
+
+Se emplean las siguientes etiquetas semánticas de HTML5 para garantizar una estructura clara y accesible:
+
+<nav>: Barra de navegación superior con enlaces internos y al formulario.
+
+<main>: Contenido principal de la página.
+
+<section>: Cada bloque temático (Sección 1: Definición, Sección 2: Componentes, Sección 3: Pasos).
+
+<article>: Contenido independiente dentro de las secciones (objetivos, importancia, datos específicos).
+
+<footer>: Pie de página con información de copyright y notas.
+
+5. DESCRIPCIÓN DETALLADA DE LAS SECCIONES
+
+5.1. NAVEGACIÓN (<nav>)
+
+Logotipo textual: "HW Relevamiento"
+
+Menú de enlaces:
+
+Inicio
+
+¿Qué es? (ancla a #que-es)
+
+Componentes (ancla a #componentes)
+
+Pasos (ancla a #pasos)
+
+Formulario (enlace a formulario-relevamiento.html)
+
+5.2. SECCIÓN 1 (<section id="que-es">)
+
+Título: ¿Qué es un relevamiento de hardware?
+
+Contenido: Definición clara del concepto.
+
+Article 1: Objetivo principal del relevamiento.
+
+Article 2: Importancia en el ámbito informático (seguridad, presupuesto, auditoría).
+
+5.3. SECCIÓN 2 (<section id="componentes">)
+
+Título: Componentes a relevar
+
+Contenido: Lista visual en formato de tarjetas (grid) con los principales grupos de hardware.
+
+Article: Aclaración sobre los datos específicos que se deben recolectar por cada componente.
+
+5.4. SECCIÓN 3 (<section id="pasos">)
+
+Título: Pasos para realizar un relevamiento
+
+Contenido: Lista ordenada (<ol>) con los 7 pasos metodológicos, usando numeración personalizada con CSS.
+
+Botón de enlace: Dirige a formulario-relevamiento.html con el texto "Ir al formulario de ejemplo →".
+
+5.5. PIE DE PÁGINA (<footer>)
+
+Texto de copyright y mención educativa.
+
+Confirmación del uso de etiquetas semánticas.
+
+6. PÁGINA ENLAZADA: FORMULARIO DE EJEMPLO
+
+Archivo: formulario-relevamiento.html
+
+6.1. Campos del formulario (requisitos obligatorios cumplidos):
+
+Tipo de campo	Etiqueta HTML	Descripción
+Campo de texto	<input type="text">	Número de inventario / etiqueta de activo
+Campo de fecha	<input type="date">	Fecha del relevamiento
+Menú desplegable	<select>	Tipo de equipo (PC escritorio, notebook, etc.)
+Área de texto	<textarea>	Observaciones adicionales
+6.2. Campos adicionales incluidos:
+
+Marca (campo de texto)
+
+Modelo (campo de texto)
+
+Número de serie (campo de texto)
+
+Estado del equipo (menú desplegable con opciones: Operativo, En reparación, Fuera de servicio, Obsoleto)
+
+Ubicación (campo de texto)
+
+Botón de envío (<button type="submit">)
+
+6.3. Navegación en el formulario:
+
+Enlace "Volver al inicio" que regresa a index.html.
+
+Mismo estilo visual que la página principal para mantener consistencia.
+
+7. DISEÑO Y ESTILOS (CSS)
+
+7.1. Paleta de colores:
+
+Fondo general: #f5f7fb (gris azulado claro)
+
+Navegación y footer: #0f172a (azul muy oscuro)
+
+Amarillo acento: #facc15 (detalles, botones, hover)
+
+Tarjetas y artículos: blanco con bordes suaves y sombras
+
+7.2. Características de diseño:
+
+Diseño responsive adaptable a distintos tamaños de pantalla.
+
+Grid de componentes con auto-fit y minmax para distribución flexible.
+
+Efectos hover en secciones y tarjetas.
+
+Lista de pasos con numeración circular personalizada.
+
+Tipografía legible con Segoe UI, Roboto y fuentes de sistema.
+
+8. REQUISITOS OBLIGATORIOS CUMPLIDOS
+
+Uso de etiquetas semánticas: <main>, <section>, <article>, <nav>, <footer>
+
+Sección 1: Definición, objetivo principal e importancia
+
+Sección 2: Componentes a relevar
+
+Sección 3: Pasos para realizar un relevamiento
+
+Otra página enlazada con formulario de ejemplo
+
+Formulario con campo de texto, fecha, menú desplegable y área de texto
+
+9. NOTAS ADICIONALES
+
+La página está diseñada con fines educativos y de demostración.
+
+El formulario no envía datos a ningún servidor (uso de # en action).
+
+Se recomienda alojar ambos archivos en el mismo directorio para que los enlaces funcionen correctamente.
+
+El código es compatible con navegadores modernos y sigue buenas prácticas de HTML5.
+
+
